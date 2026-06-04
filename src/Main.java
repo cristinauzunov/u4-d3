@@ -1,13 +1,45 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import E1.E1;
+import E2.Chiamata;
+import E2.E2;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+
+    public static void stampaRettangolo(E1 r) {
+        System.out.println("Area: " + r.calcolaArea());
+        System.out.println("Perimetro: " + r.calcolaPerimetro());
+    }
+
+    public static void stampaDueRettangoli(E1 r1, E1 r2) {
+        System.out.println("Rettangolo 1:");
+        System.out.println("Area: " + r1.calcolaArea());
+        System.out.println("Perimetro: " + r1.calcolaPerimetro());
+
+        System.out.println("Rettangolo 2:");
+        System.out.println("Area: " + r2.calcolaArea());
+        System.out.println("Perimetro: " + r2.calcolaPerimetro());
+
+        System.out.println("Somma aree: " + (r1.calcolaArea() + r2.calcolaArea()));
+        System.out.println("Somma perimetri: " + (r1.calcolaPerimetro() + r2.calcolaPerimetro()));
+    }
+
+    static void main() {
+        E1 r1 = new E1(5, 3);
+        E1 r2 = new E1(8, 4);
+
+        stampaRettangolo(r1);
+        System.out.println("---");
+        stampaDueRettangoli(r1, r2);
+
+        E2 sim = new E2("3331234567");
+
+        Chiamata[] chiamate = new Chiamata[5];
+        chiamate[0] = new Chiamata(5, "3339876543");
+        chiamate[1] = new Chiamata(2, "3331112233");
+        chiamate[2] = new Chiamata(8, "3334455667");
+        chiamate[3] = new Chiamata(1, "3337778899");
+        chiamate[4] = new Chiamata(3, "3330001122");
+
+        sim.setListaChiamate(chiamate);
+        sim.stampaDati();
     }
 }
